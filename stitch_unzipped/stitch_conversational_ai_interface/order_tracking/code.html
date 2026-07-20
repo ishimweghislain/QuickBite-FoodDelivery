@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>QuickBite | Order Tracking</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-dot {
+            box-shadow: 0 0 12px #ffb59d;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.5); opacity: 0.5; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .glass-panel {
+            background: rgba(30, 32, 32, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .route-path {
+            stroke-dasharray: 10;
+            animation: dash 20s linear infinite;
+        }
+        @keyframes dash {
+            to { stroke-dashoffset: -200; }
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "outline": "#a98a80",
+                    "inverse-on-surface": "#2f3131",
+                    "secondary-fixed-dim": "#c6c4da",
+                    "on-primary-fixed": "#390c00",
+                    "tertiary-container": "#4aad4e",
+                    "secondary-container": "#464557",
+                    "surface": "#121414",
+                    "on-primary": "#5d1900",
+                    "secondary": "#c6c4da",
+                    "primary": "#ffb59d",
+                    "secondary-fixed": "#e3e0f7",
+                    "surface-container-high": "#282a2b",
+                    "surface-container": "#1e2020",
+                    "surface-container-highest": "#333535",
+                    "on-secondary-container": "#b5b3c8",
+                    "surface-variant": "#333535",
+                    "tertiary": "#78dc77",
+                    "on-secondary-fixed": "#1a1a2a",
+                    "on-primary-container": "#5f1900",
+                    "on-secondary": "#2f2f40",
+                    "on-primary-fixed-variant": "#832600",
+                    "on-tertiary-fixed": "#002204",
+                    "on-secondary-fixed-variant": "#464557",
+                    "surface-dim": "#121414",
+                    "primary-container": "#ff6b35",
+                    "on-error": "#690005",
+                    "on-tertiary-container": "#003a0b",
+                    "on-surface": "#e2e2e2",
+                    "on-tertiary-fixed-variant": "#005313",
+                    "error": "#ffb4ab",
+                    "background": "#121414",
+                    "on-error-container": "#ffdad6",
+                    "tertiary-fixed-dim": "#78dc77",
+                    "on-surface-variant": "#e1bfb5",
+                    "error-container": "#93000a",
+                    "primary-fixed-dim": "#ffb59d",
+                    "on-background": "#e2e2e2",
+                    "inverse-primary": "#ab3500",
+                    "primary-fixed": "#ffdbd0",
+                    "tertiary-fixed": "#94f990",
+                    "surface-container-lowest": "#0c0f0f",
+                    "surface-tint": "#ffb59d",
+                    "surface-container-low": "#1a1c1c",
+                    "surface-bright": "#37393a",
+                    "inverse-surface": "#e2e2e2",
+                    "on-tertiary": "#00390a",
+                    "outline-variant": "#594139"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "base": "4px",
+                    "lg": "24px",
+                    "container-margin": "20px",
+                    "sm": "8px",
+                    "gutter": "12px",
+                    "xs": "4px",
+                    "md": "16px",
+                    "xl": "32px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Be Vietnam Pro"],
+                    "label-md": ["Be Vietnam Pro"],
+                    "body-sm": ["Be Vietnam Pro"],
+                    "title-md": ["Be Vietnam Pro"],
+                    "headline-lg": ["Be Vietnam Pro"],
+                    "body-lg": ["Be Vietnam Pro"],
+                    "display-lg": ["Be Vietnam Pro"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "display-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-lg text-body-lg overflow-hidden">
+<!-- Top Navigation Anchor (As per JSON) -->
+<header class="w-full top-0 sticky z-50 bg-surface dark:bg-surface-dim flex justify-between items-center px-container-margin py-md">
+<div class="flex items-center gap-md">
+<button class="active:scale-95 transition-transform hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary">QuickBite</h1>
+</div>
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary active:scale-95 transition-transform">
+<img class="w-full h-full object-cover" data-alt="A close-up high-resolution professional studio portrait of a friendly user smiling. The lighting is soft and cinematic with a dark, moody navy blue background that matches the QuickBite premium food delivery app aesthetic. The person has a clean-cut appearance, representing a modern urban professional customer." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDy6OC988TdFrprhps-a-vPO2i1I93gUK13WWvk5TQe6U2arvrAl7yaXoQFqSXYQ2P4k6Dqqnh0Rhbs2PiwqvJxm5s0Ien4BBmA6_P-nvg00QOxlb7aQgVCjzYwfyNcQ6mdsSCtw-_o4wHq8s3Adp_kzscgYT90PCyq3u1ElXfF9rsaCe8Eg7VVkb1b89baPDb1YxKXXCp3BXbqd4gFfA-P0ZIxWwk8KFBUtQNzyvWS-IqUY3XDDx0nvg"/>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow flex flex-col relative overflow-hidden">
+<!-- Top Half: Stylized Map Section -->
+<section class="flex-grow relative w-full overflow-hidden bg-surface-container-low">
+<!-- Simulated Map Background -->
+<div class="absolute inset-0 w-full h-full opacity-60 grayscale-[0.8]" data-alt="A stylized overhead dark-themed map of a bustling city grid with high-contrast streets and minimal landmarks. The color palette is dominated by deep navy blues and blacks with thin, glowing orange grid lines. The map style is high-end and minimalist, evocative of a modern logistics tracking interface with subtle neon accents." data-location="New York City" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBjVbVYbwdcH-TjKFXuTZr4iX1PnOqcC1CnkPZb2oxs8-bgYujnM0JB73iGfmhUk6wUGPp4RDTZFG7SFF721IZ3-gVph0nNOeLDIBrkoanMwWaxlXDo5KHXiN5CEqVHYu9-4aFQ8u6gfwWmU4a9s4KDpq8S3ySvzvyXP2x46eMl3TJY_XSjmk_ifvAoYlRLMvmzZDvCCf_4Jl1l1e89JfpFZjQFCpVe1R9GDm2uFJJ9go-6QugrQ7COcg')"></div>
+<!-- Route Overlay (SVG for precision) -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none" preserveaspectratio="xMidYMid slice" viewbox="0 0 400 400">
+<path class="route-path opacity-40" d="M50,300 C150,280 200,200 350,100" fill="none" stroke="#ffb59d" stroke-linecap="round" stroke-width="4"></path>
+<path d="M50,300 C150,280 200,200 350,100" fill="none" stroke="#ff6b35" stroke-linecap="round" stroke-width="4"></path>
+<!-- Restaurant Marker -->
+<circle cx="50" cy="300" fill="#ffb59d" r="8"></circle>
+<!-- Driver Position (Moving) -->
+<g id="driver-marker">
+<circle class="active-dot" cx="260" cy="180" fill="#ff6b35" r="10"></circle>
+<text class="font-bold text-[10px]" fill="#ff6b35" font-family="Be Vietnam Pro" x="275" y="185">ALEX</text>
+</g>
+<!-- User Marker -->
+<circle cx="350" cy="100" fill="#78dc77" r="8"></circle>
+</svg>
+<!-- Floating Info Badge -->
+<div class="absolute top-lg right-container-margin glass-panel rounded-xl px-md py-sm border border-outline-variant/30 flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">timer</span>
+<div>
+<p class="font-label-md text-label-md text-on-surface/60">ESTIMATED ARRIVAL</p>
+<p class="font-title-md text-title-md font-bold text-primary">12:45 PM</p>
+</div>
+</div>
+</section>
+<!-- Bottom Half: Order Status Card -->
+<section class="bg-surface-container-highest rounded-t-[32px] px-container-margin pt-xl pb-lg shadow-2xl relative z-10 -mt-10">
+<!-- Handle for dragging feeling -->
+<div class="w-12 h-1.5 bg-outline/20 rounded-full mx-auto mb-lg"></div>
+<div class="flex justify-between items-start mb-xl">
+<div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-xs">On the Way</h2>
+<p class="font-body-sm text-body-sm text-on-surface/60">Order #QB-8291 is approaching your location.</p>
+</div>
+<div class="bg-primary-container text-white px-md py-sm rounded-full font-label-md text-label-md flex items-center gap-xs">
+<span class="w-2 h-2 bg-white rounded-full animate-pulse"></span>
+                    ACTIVE
+                </div>
+</div>
+<!-- Progress Steps -->
+<div class="flex items-center justify-between mb-xl relative">
+<!-- Progress Line Background -->
+<div class="absolute top-5 left-0 w-full h-[2px] bg-outline/20 -z-10"></div>
+<!-- Progress Line Fill -->
+<div class="absolute top-5 left-0 w-[66%] h-[2px] bg-primary -z-10"></div>
+<!-- Step 1 -->
+<div class="flex flex-col items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined">check</span>
+</div>
+<span class="font-label-md text-label-md text-primary">Placed</span>
+</div>
+<!-- Step 2 -->
+<div class="flex flex-col items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined">check</span>
+</div>
+<span class="font-label-md text-label-md text-primary">Preparing</span>
+</div>
+<!-- Step 3 -->
+<div class="flex flex-col items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-primary border-4 border-surface-container-highest flex items-center justify-center text-on-primary shadow-[0_0_15px_rgba(255,181,157,0.5)]">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">delivery_dining</span>
+</div>
+<span class="font-label-md text-label-md text-primary font-bold">On Way</span>
+</div>
+<!-- Step 4 -->
+<div class="flex flex-col items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-surface-container-high border border-outline/30 flex items-center justify-center text-on-surface/30">
+<span class="material-symbols-outlined">home</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface/30">Arrived</span>
+</div>
+</div>
+<!-- Driver Info Card -->
+<div class="bg-surface-container rounded-2xl p-md flex items-center gap-md border border-outline-variant/10 shadow-lg">
+<div class="relative">
+<div class="w-16 h-16 rounded-2xl overflow-hidden shadow-md">
+<img class="w-full h-full object-cover" data-alt="A professional portrait of Alex, a delivery driver, wearing a clean, modern uniform. He has a friendly, trustworthy expression. The photograph is shot with a shallow depth of field, set against an urban city background at midday. The overall aesthetic is vibrant yet professional, matching the high-contrast modern style of the QuickBite application." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAFov9-5EDs4ExyKXQwUMl-pcIqokij9KRmJiz3s3zXT5DGgEzOuKuYfP1anJ05xfm3vOAufDiZOM4fpaQvm7Vg-RLFJ-wDek6IOzuhyVEW_CzlreG0Q3jyympEBTgrZfaDcyFeHExpZTqwG968vxvh1IQJJuv8eOpyYLz3E0ISUMFVLs5XIvsKjGU5-kp0BOSoni8QSW7Okc4KK-fNosqLuRv9ZUb3Zaa4kCxJrV0S9NwqN5-nSusP3Q"/>
+</div>
+<div class="absolute -bottom-2 -right-2 bg-tertiary text-on-tertiary text-[10px] font-bold px-2 py-0.5 rounded-full flex items-center gap-0.5 shadow-sm">
+                        5.0 <span class="material-symbols-outlined text-[10px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<div class="flex-grow">
+<p class="font-title-md text-title-md text-on-surface font-bold">Alex</p>
+<p class="font-body-sm text-body-sm text-on-surface/60">Your Delivery Hero</p>
+</div>
+<div class="flex gap-sm">
+<button class="w-12 h-12 rounded-xl bg-surface-container-highest border border-outline/20 flex items-center justify-center text-primary active:scale-90 transition-transform">
+<span class="material-symbols-outlined">chat</span>
+</button>
+<button class="w-12 h-12 rounded-xl bg-primary-container text-white flex items-center justify-center shadow-lg active:scale-90 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">call</span>
+</button>
+</div>
+</div>
+<!-- Spacer for fixed nav -->
+<div class="h-24 md:hidden"></div>
+</section>
+</main>
+<!-- Bottom Navigation Bar (As per JSON) -->
+<nav class="fixed bottom-0 w-full z-50 backdrop-blur-xl bg-surface/20 dark:bg-surface-container/20 flex justify-around items-center h-20 px-4 shadow-lg md:hidden">
+<!-- Home -->
+<button class="flex flex-col items-center justify-center text-on-surface/60 hover:text-primary transition-colors active:scale-90 transition-transform">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</button>
+<!-- Search -->
+<button class="flex flex-col items-center justify-center text-on-surface/60 hover:text-primary transition-colors active:scale-90 transition-transform">
+<span class="material-symbols-outlined">search</span>
+<span class="font-label-md text-label-md">Search</span>
+</button>
+<!-- Orders (Active state) -->
+<button class="flex flex-col items-center justify-center text-primary active:scale-90 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">shopping_bag</span>
+<span class="font-label-md text-label-md">Orders</span>
+</button>
+<!-- Profile -->
+<button class="flex flex-col items-center justify-center text-on-surface/60 hover:text-primary transition-colors active:scale-90 transition-transform">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</button>
+</nav>
+<script>
+        // Micro-interaction for driver movement simulation
+        const driverMarker = document.getElementById('driver-marker');
+        let progress = 0;
+
+        function animateDriver() {
+            // Very subtle oscillation to simulate movement
+            progress += 0.02;
+            const xOffset = Math.sin(progress) * 2;
+            const yOffset = Math.cos(progress) * 1.5;
+            driverMarker.setAttribute('transform', `translate(${xOffset}, ${yOffset})`);
+            requestAnimationFrame(animateDriver);
+        }
+        
+        animateDriver();
+    </script>
+</body></html>

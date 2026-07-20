@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Burger King-dom | QuickBite</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "outline": "#a98a80",
+                    "inverse-on-surface": "#2f3131",
+                    "secondary-fixed-dim": "#c6c4da",
+                    "on-primary-fixed": "#390c00",
+                    "tertiary-container": "#4aad4e",
+                    "secondary-container": "#464557",
+                    "surface": "#121414",
+                    "on-primary": "#5d1900",
+                    "secondary": "#c6c4da",
+                    "primary": "#ffb59d",
+                    "secondary-fixed": "#e3e0f7",
+                    "surface-container-high": "#282a2b",
+                    "surface-container": "#1e2020",
+                    "surface-container-highest": "#333535",
+                    "on-secondary-container": "#b5b3c8",
+                    "surface-variant": "#333535",
+                    "tertiary": "#78dc77",
+                    "on-secondary-fixed": "#1a1a2a",
+                    "on-primary-container": "#5f1900",
+                    "on-secondary": "#2f2f40",
+                    "on-primary-fixed-variant": "#832600",
+                    "on-tertiary-fixed": "#002204",
+                    "on-secondary-fixed-variant": "#464557",
+                    "surface-dim": "#121414",
+                    "primary-container": "#ff6b35",
+                    "on-error": "#690005",
+                    "on-tertiary-container": "#003a0b",
+                    "on-surface": "#e2e2e2",
+                    "on-tertiary-fixed-variant": "#005313",
+                    "error": "#ffb4ab",
+                    "background": "#121414",
+                    "on-error-container": "#ffdad6",
+                    "tertiary-fixed-dim": "#78dc77",
+                    "on-surface-variant": "#e1bfb5",
+                    "error-container": "#93000a",
+                    "primary-fixed-dim": "#ffb59d",
+                    "on-background": "#e2e2e2",
+                    "inverse-primary": "#ab3500",
+                    "primary-fixed": "#ffdbd0",
+                    "tertiary-fixed": "#94f990",
+                    "surface-container-lowest": "#0c0f0f",
+                    "surface-tint": "#ffb59d",
+                    "surface-container-low": "#1a1c1c",
+                    "surface-bright": "#37393a",
+                    "inverse-surface": "#e2e2e2",
+                    "on-tertiary": "#00390a",
+                    "outline-variant": "#594139"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "base": "4px",
+                    "lg": "24px",
+                    "container-margin": "20px",
+                    "sm": "8px",
+                    "gutter": "12px",
+                    "xs": "4px",
+                    "md": "16px",
+                    "xl": "32px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Be Vietnam Pro"],
+                    "label-md": ["Be Vietnam Pro"],
+                    "body-sm": ["Be Vietnam Pro"],
+                    "title-md": ["Be Vietnam Pro"],
+                    "headline-lg": ["Be Vietnam Pro"],
+                    "body-lg": ["Be Vietnam Pro"],
+                    "display-lg": ["Be Vietnam Pro"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "display-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .glass-panel {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-lg overflow-x-hidden selection:bg-primary-container selection:text-on-primary-container">
+<!-- Top AppBar (Sticky with leading back and trailing profile) -->
+<header class="w-full top-0 sticky z-[60] bg-surface dark:bg-surface-dim flex justify-between items-center px-container-margin py-md transition-all duration-300" id="main-header">
+<div class="flex items-center gap-4">
+<button class="text-primary dark:text-primary hover:opacity-80 transition-opacity active:scale-95 transition-transform">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary dark:text-primary">QuickBite</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="hover:opacity-80 transition-opacity active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-primary">search</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center overflow-hidden">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">person</span>
+</div>
+</div>
+</header>
+<main class="pb-32">
+<!-- Hero Section: Cover Photo -->
+<section class="relative h-[300px] w-full">
+<div class="absolute inset-0 w-full h-full" data-alt="A macro close-up of a gourmet, towering wagyu beef burger with melting sharp cheddar, caramelized onions, and crisp arugula on a toasted brioche bun. The lighting is dramatic and warm, highlighting the juices and textures of the food against a dark, moody restaurant background. Professional food photography style with high contrast and vibrant saturation, emphasizing the premium quality of QuickBite's menu." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDu1WrhQlw9iu9GBYVg62vAIRIwajtjTLowceT88nzI5SEOtSRXF1LxsvpjCQyayS3_uYJuFC9O0xSk8qE2FaYgdbckcx6P6ZlR23cBbJSHho0ZnKpaG-G-PxpkPONkicrO01NwyBpSv48Qv0xU7I5YbkthawNrUcbyxl7SkHIYsD4h8vN9zG0I_9Vx9Hi7jMfWqOsbWFrkjTDqLtFUDlMh9dx7w_tWsV2tTXRZkJcI08SbUo3ZgqcumQ')">
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent"></div>
+</section>
+<!-- Restaurant Info Card -->
+<section class="px-container-margin -mt-16 relative z-10">
+<div class="bg-surface-container-high p-md rounded-xl shadow-[0px_10px_30px_rgba(0,0,0,0.15)] border border-outline-variant/20">
+<div class="flex justify-between items-start mb-sm">
+<div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Burger King-dom</h2>
+<p class="text-on-surface-variant font-body-sm">Gourmet Burgers • American • Grill</p>
+</div>
+<div class="bg-tertiary-container px-sm py-xs rounded-lg flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-on-tertiary-container" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-md text-on-tertiary-container">4.9</span>
+</div>
+</div>
+<div class="flex items-center gap-lg mt-md pt-md border-t border-outline-variant/10">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">schedule</span>
+<span class="font-label-md text-on-surface">15-25 min</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">delivery_dining</span>
+<span class="font-label-md text-on-surface">Free Delivery</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">distance</span>
+<span class="font-label-md text-on-surface">1.2 km</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Menu Categories (Horizontal Scroll) -->
+<nav class="sticky top-[64px] z-40 bg-background py-md mt-sm overflow-x-auto hide-scrollbar flex gap-sm px-container-margin border-b border-outline-variant/5">
+<button class="bg-primary-container text-on-primary-container px-md py-sm rounded-full font-label-md whitespace-nowrap active:scale-95 transition-transform">Popular</button>
+<button class="bg-surface-container-high text-on-surface-variant px-md py-sm rounded-full font-label-md whitespace-nowrap hover:bg-surface-variant transition-colors">Combos</button>
+<button class="bg-surface-container-high text-on-surface-variant px-md py-sm rounded-full font-label-md whitespace-nowrap hover:bg-surface-variant transition-colors">Sides</button>
+<button class="bg-surface-container-high text-on-surface-variant px-md py-sm rounded-full font-label-md whitespace-nowrap hover:bg-surface-variant transition-colors">Drinks</button>
+<button class="bg-surface-container-high text-on-surface-variant px-md py-sm rounded-full font-label-md whitespace-nowrap hover:bg-surface-variant transition-colors">Desserts</button>
+</nav>
+<!-- Menu Sections -->
+<div class="px-container-margin mt-lg space-y-xl">
+<!-- Popular Section -->
+<section id="popular">
+<h3 class="font-title-md text-title-md text-on-surface mb-md flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">bolt</span>
+                    Popular
+                </h3>
+<div class="grid grid-cols-1 gap-md">
+<!-- Item 1 -->
+<div class="bg-surface-container rounded-xl overflow-hidden flex shadow-lg hover:shadow-xl transition-shadow border border-outline-variant/10">
+<div class="p-md flex-1 flex flex-col justify-between">
+<div>
+<h4 class="font-title-md text-title-md text-on-surface">The Monarch Double</h4>
+<p class="text-on-surface-variant font-body-sm line-clamp-2 mt-1">Double wagyu beef patties, triple cheddar, caramelized balsamic onions, and signature royal sauce.</p>
+</div>
+<div class="flex justify-between items-center mt-md">
+<span class="font-title-md text-primary">$18.50</span>
+<button class="bg-primary-container text-on-primary-container w-10 h-10 rounded-xl flex items-center justify-center active:scale-90 transition-transform shadow-lg shadow-primary-container/20">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</div>
+<div class="w-32 h-auto relative overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A juicy double patty wagyu burger dripping with melted cheddar cheese and caramelized onions, shot with professional studio lighting on a dark background. The texture of the meat and the sheen of the sauce are clearly visible, creating an appetizing high-end visual." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbI7DqEwHxkyTRkLvi_Ti-LkNEYGqasQU4JfFyfEoOpxd1AS2ioasnpB4jtoWhwMuhxqybTCwI3eHU2rShdwB09GnPHVvAdHdWE2HxJps4cRYXaIJ88LhJkhjTlGOFSn95UDFVzOITjmzsPy7WdJorX_AU9qK4GdXod0Q-lOMOVNI-Q2Z0Qp7P7uG5BkLsKITxXMRi9bL02FBBlN4N148wI7g2ZeSqXHAbpH7wXwTjx9ruJR3yZlX11Q"/>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="bg-surface-container rounded-xl overflow-hidden flex shadow-lg hover:shadow-xl transition-shadow border border-outline-variant/10">
+<div class="p-md flex-1 flex flex-col justify-between">
+<div>
+<h4 class="font-title-md text-title-md text-on-surface">Truffle King Burger</h4>
+<p class="text-on-surface-variant font-body-sm line-clamp-2 mt-1">Prime beef patty infused with black truffle oil, wild mushrooms, and swiss cheese.</p>
+</div>
+<div class="flex justify-between items-center mt-md">
+<span class="font-title-md text-primary">$21.00</span>
+<button class="bg-primary-container text-on-primary-container w-10 h-10 rounded-xl flex items-center justify-center active:scale-90 transition-transform shadow-lg shadow-primary-container/20">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</div>
+<div class="w-32 h-auto relative overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A gourmet truffle burger topped with sautéed wild mushrooms and melting swiss cheese. The scene is lit with warm, sophisticated lighting that emphasizes the rich textures of the mushrooms and the premium beef patty. Dark, minimalist background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAoRllhiq6No4Oen1W9vCZ1ENAX3t-GdtzaBlQEIIUYB1ztekPzWxKH3iBZChz_MYO_UjNTYT-G-kj-h1oMs-sb7RvzqJ010PjqlNFCzrDPXzHVAcr_ZSfemfp5xgOZssGHddHZVZA-wbveFmD2TDcY9Sxq8_W5Aefsgp3kFKWNamMoGHciCW_GDop6VlnMtMCHqYGfmM_ufi7g3QjlXR7wz2r3ds-Da-uTJfuTbRx4EpZFfIKmDF2APg"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Combos Section -->
+<section id="combos">
+<h3 class="font-title-md text-title-md text-on-surface mb-md flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">auto_awesome</span>
+                    Combos
+                </h3>
+<div class="grid grid-cols-1 gap-md">
+<!-- Item 3 -->
+<div class="bg-surface-container rounded-xl overflow-hidden flex shadow-lg hover:shadow-xl transition-shadow border border-outline-variant/10">
+<div class="p-md flex-1 flex flex-col justify-between">
+<div>
+<h4 class="font-title-md text-title-md text-on-surface">Royal Feast Combo</h4>
+<p class="text-on-surface-variant font-body-sm line-clamp-2 mt-1">Any signature burger + Large Truffle Fries + Large Craft Soda.</p>
+</div>
+<div class="flex justify-between items-center mt-md">
+<span class="font-title-md text-primary">$26.50</span>
+<button class="bg-primary-container text-on-primary-container w-10 h-10 rounded-xl flex items-center justify-center active:scale-90 transition-transform shadow-lg shadow-primary-container/20">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</div>
+<div class="w-32 h-auto relative overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A full meal deal featuring a large gourmet burger, a generous portion of golden truffle fries, and a tall glass of sparkling craft soda with condensation. The layout is professional and organized, shot in a high-contrast modern style against a dark background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYiTLhmxtcsXv2ic0G6M2MOnMGpr5vaMbxT2hBR9Uq2rwP2ikZxP3J-IZvLYBK5k7N3cc9U87kmILiyd8p3qzcQ5CuU4oHjybpui1EWWJ0xMxKNzYGHasm9MVRd9ht2XQMQd9Ph4rxDjuCcVIlSxA_kqdqgq0WSDz75LzaJuXpTO_0ikl1fbdrtvc1cGp57z4-MZOFduLwzcMI97TdPngpZmoYpHl8yk2O--A4jI37ieEZ9P-xHsaheg"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Sides Section -->
+<section id="sides">
+<h3 class="font-title-md text-title-md text-on-surface mb-md flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">restaurant</span>
+                    Sides
+                </h3>
+<div class="grid grid-cols-2 gap-md">
+<!-- Item 4 -->
+<div class="bg-surface-container rounded-xl overflow-hidden flex flex-col shadow-lg border border-outline-variant/10">
+<div class="h-32 w-full">
+<img class="w-full h-full object-cover" data-alt="Golden, crispy truffle fries seasoned with fresh parsley and parmesan shavings. Macro shot highlighting the crunch and the oily sheen, served in a minimalist black container against a dark background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQEUd3xs8VCUinNkRx2W57sPDk36Fph0NAlqtoMHHcIffpWtC5G4AZer1moqxNmFhKI5_Ecrkg6WiXLDuUfRrDr8bAdykyaHeS6sjadyHDhKK4XTGHca02wWUlO9_sAj7PBWX2jExL68ecbmnHB_RqmhQLuRl3BLK6KnfiedTsNftyNySMxl7eoDiCxRn3pbsPOoXrJTrnxAMxfNp3T9FnN7ewmNg1f4lZAOG4b9nsKs1ojubM03MUYA"/>
+</div>
+<div class="p-md">
+<h4 class="font-title-md text-title-md text-on-surface">Truffle Fries</h4>
+<div class="flex justify-between items-center mt-sm">
+<span class="font-title-md text-primary">$7.50</span>
+<button class="bg-primary-container text-on-primary-container w-8 h-8 rounded-lg flex items-center justify-center active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[20px]">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Item 5 -->
+<div class="bg-surface-container rounded-xl overflow-hidden flex flex-col shadow-lg border border-outline-variant/10">
+<div class="h-32 w-full">
+<img class="w-full h-full object-cover" data-alt="Crispy panko-breaded onion rings stacked neatly. The texture is rough and golden, shot with warm side-lighting that creates deep shadows, in a premium restaurant food photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHIrqw2SEruhZ5LJafTeKAULN49fHl6CgmiAGF2zlC0sytqx2P24LfCFtrQPK5Xd0uXBibScZThzQfFGM3XEwdiA51HZK71xFQd8UnIqyhIyMKEfDEogP73lj4UprAYC1fAMHtxGQRuKdETCOja9pJFIjqxMVspSaz6c4leReJAR3m5OUql3XHqdLwZ7Uv6Ui4qkM0zw_5vGOE6yg5Cgnndig6BhmdwSGu8A4M6hAdHmfQiGEnB6PrXw"/>
+</div>
+<div class="p-md">
+<h4 class="font-title-md text-title-md text-on-surface">Onion Crowns</h4>
+<div class="flex justify-between items-center mt-sm">
+<span class="font-title-md text-primary">$6.00</span>
+<button class="bg-primary-container text-on-primary-container w-8 h-8 rounded-lg flex items-center justify-center active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[20px]">add</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Floating View Cart Button -->
+<div class="fixed bottom-0 left-0 w-full p-container-margin z-50">
+<button class="w-full bg-primary-container text-white py-md px-lg rounded-2xl flex justify-between items-center shadow-[0px_20px_40px_rgba(255,107,53,0.3)] hover:brightness-110 active:scale-95 transition-all">
+<div class="flex items-center gap-3">
+<div class="bg-white/20 w-8 h-8 rounded-lg flex items-center justify-center">
+<span class="font-label-md">2</span>
+</div>
+<span class="font-title-md">View Cart</span>
+</div>
+<span class="font-title-md">$45.00</span>
+</button>
+</div>
+<!-- Bottom Navigation Bar (Hidden on this transactional/focused screen as per rules) -->
+<!-- Suppressed to prioritize the "View Cart" task focus -->
+<script>
+        // Simple micro-interaction for the header on scroll
+        const header = document.getElementById('main-header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('shadow-lg', 'bg-surface/90', 'backdrop-blur-lg');
+            } else {
+                header.classList.remove('shadow-lg', 'bg-surface/90', 'backdrop-blur-lg');
+            }
+        });
+
+        // Add to cart animation feedback
+        const addButtons = document.querySelectorAll('button:has(.material-symbols-outlined:contains("add"))');
+        addButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const icon = btn.querySelector('.material-symbols-outlined');
+                const originalIcon = icon.textContent;
+                icon.textContent = 'check';
+                btn.classList.replace('bg-primary-container', 'bg-tertiary-container');
+                setTimeout(() => {
+                    icon.textContent = originalIcon;
+                    btn.classList.replace('bg-tertiary-container', 'bg-primary-container');
+                }, 1000);
+            });
+        });
+
+        // Category scroll highlighting (simulated)
+        const catButtons = document.querySelectorAll('nav button');
+        catButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                catButtons.forEach(b => {
+                    b.classList.remove('bg-primary-container', 'text-on-primary-container');
+                    b.classList.add('bg-surface-container-high', 'text-on-surface-variant');
+                });
+                btn.classList.remove('bg-surface-container-high', 'text-on-surface-variant');
+                btn.classList.add('bg-primary-container', 'text-on-primary-container');
+            });
+        });
+    </script>
+</body></html>

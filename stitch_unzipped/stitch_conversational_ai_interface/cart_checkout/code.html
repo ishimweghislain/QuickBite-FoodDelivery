@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Checkout | QuickBite</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            background-color: #121414;
+            color: #e2e2e2;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .orange-glow {
+            box-shadow: 0px 10px 30px rgba(255, 107, 53, 0.3);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline": "#a98a80",
+                        "inverse-on-surface": "#2f3131",
+                        "secondary-fixed-dim": "#c6c4da",
+                        "on-primary-fixed": "#390c00",
+                        "tertiary-container": "#4aad4e",
+                        "secondary-container": "#464557",
+                        "surface": "#121414",
+                        "on-primary": "#5d1900",
+                        "secondary": "#c6c4da",
+                        "primary": "#ffb59d",
+                        "secondary-fixed": "#e3e0f7",
+                        "surface-container-high": "#282a2b",
+                        "surface-container": "#1e2020",
+                        "surface-container-highest": "#333535",
+                        "on-secondary-container": "#b5b3c8",
+                        "surface-variant": "#333535",
+                        "tertiary": "#78dc77",
+                        "on-secondary-fixed": "#1a1a2a",
+                        "on-primary-container": "#5f1900",
+                        "on-secondary": "#2f2f40",
+                        "on-primary-fixed-variant": "#832600",
+                        "on-tertiary-fixed": "#002204",
+                        "on-secondary-fixed-variant": "#464557",
+                        "surface-dim": "#121414",
+                        "primary-container": "#ff6b35",
+                        "on-error": "#690005",
+                        "on-tertiary-container": "#003a0b",
+                        "on-surface": "#e2e2e2",
+                        "on-tertiary-fixed-variant": "#005313",
+                        "error": "#ffb4ab",
+                        "background": "#121414",
+                        "on-error-container": "#ffdad6",
+                        "tertiary-fixed-dim": "#78dc77",
+                        "on-surface-variant": "#e1bfb5",
+                        "error-container": "#93000a",
+                        "primary-fixed-dim": "#ffb59d",
+                        "on-background": "#e2e2e2",
+                        "inverse-primary": "#ab3500",
+                        "primary-fixed": "#ffdbd0",
+                        "tertiary-fixed": "#94f990",
+                        "surface-container-lowest": "#0c0f0f",
+                        "surface-tint": "#ffb59d",
+                        "surface-container-low": "#1a1c1c",
+                        "surface-bright": "#37393a",
+                        "inverse-surface": "#e2e2e2",
+                        "on-tertiary": "#00390a",
+                        "outline-variant": "#594139"
+                    },
+                    "spacing": {
+                        "base": "4px",
+                        "lg": "24px",
+                        "container-margin": "20px",
+                        "sm": "8px",
+                        "gutter": "12px",
+                        "xs": "4px",
+                        "md": "16px",
+                        "xl": "32px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Be Vietnam Pro"],
+                        "label-md": ["Be Vietnam Pro"],
+                        "body-sm": ["Be Vietnam Pro"],
+                        "title-md": ["Be Vietnam Pro"],
+                        "headline-lg": ["Be Vietnam Pro"],
+                        "body-lg": ["Be Vietnam Pro"],
+                        "display-lg": ["Be Vietnam Pro"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "display-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background">
+<!-- Top App Bar -->
+<header class="w-full top-0 sticky bg-surface dark:bg-surface-dim z-50 flex justify-between items-center px-container-margin py-md">
+<div class="flex items-center gap-4">
+<button class="hover:opacity-80 transition-opacity active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-primary" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary">Cart</h1>
+</div>
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center overflow-hidden border border-outline-variant">
+<span class="material-symbols-outlined text-on-surface" data-icon="person">person</span>
+</div>
+</header>
+<main class="px-container-margin pb-32">
+<!-- Progress Indicator -->
+<div class="py-lg flex items-center justify-between">
+<div class="flex flex-col items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-primary-container text-white flex items-center justify-center font-bold">1</div>
+<span class="font-label-md text-label-md text-primary">Cart</span>
+</div>
+<div class="h-[2px] flex-1 bg-surface-container-highest mx-4"></div>
+<div class="flex flex-col items-center gap-2">
+<div class="w-8 h-8 rounded-full border-2 border-outline text-outline flex items-center justify-center font-bold">2</div>
+<span class="font-label-md text-label-md text-outline">Checkout</span>
+</div>
+<div class="h-[2px] flex-1 bg-surface-container-highest mx-4"></div>
+<div class="flex flex-col items-center gap-2">
+<div class="w-8 h-8 rounded-full border-2 border-outline text-outline flex items-center justify-center font-bold">3</div>
+<span class="font-label-md text-label-md text-outline">Track</span>
+</div>
+</div>
+<!-- Bento Layout for Cart Items -->
+<section class="grid grid-cols-1 gap-md">
+<h2 class="font-title-md text-title-md mt-sm">Your Order</h2>
+<!-- Item 1: Burger -->
+<div class="bg-white rounded-[24px] p-md flex gap-md items-center group transition-all hover:translate-y-[-2px] shadow-[0px_10px_30px_rgba(0,0,0,0.15)]">
+<div class="w-20 h-20 rounded-xl overflow-hidden flex-shrink-0 bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="A macro photography shot of a gourmet double cheeseburger with melting cheddar, fresh green lettuce, and a glossy brioche bun. The lighting is warm and dramatic against a dark, moody restaurant background, emphasizing textures and vibrant food colors. The style is high-end commercial food photography for a premium brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDpyoAYuhRcfl8FDpBbjgwrJ_S6Sd9aX3anH3IrfbOehXbPrmOrSEHWO0gLxAZ4sba7x59fbNusmmIKG7IvWjUbr_gwBZpk031c6jkA7ThGMqeu8arG04JSE0LTTftd11CaxnNX7RTVWhNqQeBIwd76MWI-chgdny27GTzEi14HKghFLS8P1T6MOIj9GRxg9-1CSr-osk5npZft6twu_wF2ZqYdjmMWsieiHmUZNznekajwVvR7WpPHWw"/>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h3 class="text-surface font-title-md text-title-md">Double Cheese Burger</h3>
+<button class="text-on-surface-variant hover:text-error transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="close">close</span>
+</button>
+</div>
+<div class="flex justify-between items-end mt-sm">
+<div class="flex items-center gap-sm bg-surface-container-low rounded-full px-sm py-xs">
+<button class="w-6 h-6 flex items-center justify-center text-surface-dim"><span class="material-symbols-outlined text-[18px]" data-icon="remove">remove</span></button>
+<span class="text-surface font-bold font-body-lg text-body-lg">1</span>
+<button class="w-6 h-6 flex items-center justify-center text-primary-container"><span class="material-symbols-outlined text-[18px]" data-icon="add">add</span></button>
+</div>
+<span class="text-surface font-bold text-title-md font-title-md">$12.00</span>
+</div>
+</div>
+</div>
+<!-- Item 2: Fries -->
+<div class="bg-white rounded-[24px] p-md flex gap-md items-center group transition-all hover:translate-y-[-2px] shadow-[0px_10px_30px_rgba(0,0,0,0.15)]">
+<div class="w-20 h-20 rounded-xl overflow-hidden flex-shrink-0 bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Crispy, golden-brown large french fries served in a minimalist white container. The fries are perfectly seasoned with visible salt crystals and fresh herbs. The background is dark and sophisticated, with soft bokeh highlighting the crunchy texture and warmth of the snack. A high-contrast modern culinary aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAeviaJcV_yZMZzktWCj8LD5krNdtdRcTXq4TwYuFvVOX-0i3-Tiie-ln2qMoGpJqe8NGyllMRIxmmAojm5GBkFRVO8tpBVQWv_bXBZdq9a5plsSXhE9WvPSrGtvA2BI1mTyE5fCKy8kDpMtg_6sqWcsyyH8wCceJeKN7EMW5Qg4h7XBbcEIaVOe9bidkst5kbNxAsiXnFiVvcsOUrLKPuVQ6VhKJ5TRq022DS2mR4Ktga_b9c8EaX6Kw"/>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h3 class="text-surface font-title-md text-title-md">Large Fries</h3>
+<button class="text-on-surface-variant hover:text-error transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="close">close</span>
+</button>
+</div>
+<div class="flex justify-between items-end mt-sm">
+<div class="flex items-center gap-sm bg-surface-container-low rounded-full px-sm py-xs">
+<button class="w-6 h-6 flex items-center justify-center text-surface-dim"><span class="material-symbols-outlined text-[18px]" data-icon="remove">remove</span></button>
+<span class="text-surface font-bold font-body-lg text-body-lg">1</span>
+<button class="w-6 h-6 flex items-center justify-center text-primary-container"><span class="material-symbols-outlined text-[18px]" data-icon="add">add</span></button>
+</div>
+<span class="text-surface font-bold text-title-md font-title-md">$4.00</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Details Sections -->
+<section class="mt-xl space-y-md">
+<!-- Delivery Address -->
+<div class="glass-panel rounded-[24px] p-lg">
+<div class="flex justify-between items-center mb-md">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary" data-icon="location_on">location_on</span>
+<h3 class="font-title-md text-title-md text-on-surface">Delivery Address</h3>
+</div>
+<button class="text-primary hover:bg-primary/10 p-2 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="edit">edit</span>
+</button>
+</div>
+<div class="pl-sm">
+<p class="font-body-lg text-body-lg text-on-surface font-semibold">Home</p>
+<p class="font-body-sm text-body-sm text-on-surface/70 mt-xs">123 Urban Skyline Towers, Penthouse B<br/>Downtown District, Metropolis 54321</p>
+</div>
+</div>
+<!-- Payment Method -->
+<div class="glass-panel rounded-[24px] p-lg">
+<div class="flex justify-between items-center mb-md">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary" data-icon="payments">payments</span>
+<h3 class="font-title-md text-title-md text-on-surface">Payment Method</h3>
+</div>
+<button class="text-primary hover:bg-primary/10 p-2 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+<div class="flex items-center gap-md bg-surface-container/50 rounded-xl p-md border border-outline-variant/30">
+<div class="w-12 h-8 bg-blue-900 rounded flex items-center justify-center font-bold text-white text-[10px] italic">VISA</div>
+<div>
+<p class="font-body-lg text-body-lg text-on-surface">Visa ending in 1234</p>
+<p class="font-label-md text-label-md text-on-surface/50">Expires 08/26</p>
+</div>
+</div>
+</div>
+<!-- Promo Code Input -->
+<div class="flex gap-md">
+<div class="flex-1 relative">
+<input class="w-full bg-white/5 border border-outline-variant/30 rounded-xl px-md py-4 text-on-surface focus:border-primary-container focus:ring-0 outline-none transition-all" placeholder="Promo Code" type="text"/>
+</div>
+<button class="bg-surface-container-highest px-xl rounded-xl font-bold text-primary hover:bg-surface-variant transition-colors">Apply</button>
+</div>
+</section>
+<!-- Order Summary -->
+<section class="mt-xl glass-panel rounded-[24px] p-lg border-t-4 border-t-primary-container">
+<h3 class="font-title-md text-title-md text-on-surface mb-md">Order Summary</h3>
+<div class="space-y-sm">
+<div class="flex justify-between">
+<span class="text-on-surface/70 font-body-lg text-body-lg">Subtotal</span>
+<span class="text-on-surface font-body-lg text-body-lg">$16.00</span>
+</div>
+<div class="flex justify-between">
+<span class="text-on-surface/70 font-body-lg text-body-lg">Delivery Fee</span>
+<span class="text-tertiary font-body-lg text-body-lg">$0.00</span>
+</div>
+<div class="h-[1px] bg-outline-variant/20 my-md"></div>
+<div class="flex justify-between items-center">
+<span class="text-on-surface font-title-md text-title-md font-bold">Total</span>
+<span class="text-primary-container font-headline-lg-mobile text-headline-lg-mobile font-bold">$16.00</span>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Action Bar -->
+<div class="fixed bottom-0 w-full z-50 p-container-margin bg-gradient-to-t from-background via-background/95 to-transparent">
+<button class="w-full bg-primary-container text-white py-lg rounded-[16px] font-headline-lg-mobile text-headline-lg-mobile font-bold orange-glow active:scale-95 transition-all flex items-center justify-center gap-md group">
+            Place Order
+            <span class="material-symbols-outlined group-hover:translate-x-2 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+<!-- Hidden Bottom Nav for top-level context (Required by JSON but suppressed on transactional pages as per Shell Visibility Rule) -->
+<!-- Explicitly suppressing navigation shell for "Checkout" focus journey as per UI instructions -->
+<script>
+        // Micro-interactions for button feedback
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('touchstart', function() {
+                this.classList.add('opacity-70');
+            });
+            btn.addEventListener('touchend', function() {
+                this.classList.remove('opacity-70');
+            });
+        });
+    </script>
+</body></html>
